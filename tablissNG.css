@@ -1,18 +1,18 @@
 ::file-selector-button, input:where([type="reset"], [type="button"], [type="submit"]) {
-  color: white;
-  background-color: #1e90ff70 !important; 
-border: 1px solid #1e90ff70 !important;
+	color: white;
+  	background-color: #1e90ff70 !important; 
+	border: 1px solid #1e90ff70 !important;
 }
 ::file-selector-button:hover, input:where([type="reset"], [type="button"], [type="submit"]):hover {
-  color: white;
-  background-color: #1e90ff !important; 
+ 	color: white;
+  	background-color: #1e90ff !important; 
 }
 .Settings select, select.primary, select {
-  background: #000000;
-  outline: 1px solid #1e90ff !important;
-  width: 300px !important;
-  border-radius: 6px !important;
-  /*margin-left: 140px !important;*/
+ 	background: #000000;
+  	outline: 1px solid #1e90ff !important;
+  	width: 300px !important;
+  	border-radius: 6px !important;
+  	/*margin-left: 140px !important;*/
 }
 .Settings select.primary,
 .Settings h2 { margin-left: 15px !important; }
