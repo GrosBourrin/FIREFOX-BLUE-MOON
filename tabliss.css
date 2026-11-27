@@ -1,12 +1,12 @@
 ::file-selector-button, input:where([type="reset"], [type="button"], [type="submit"]) {
   color: white;
   background-color: #1e90ff70 !important; 
+border: 1px solid #1e90ff70 !important;
 }
 ::file-selector-button:hover, input:where([type="reset"], [type="button"], [type="submit"]):hover {
   color: white;
   background-color: #1e90ff !important; 
 }
-
 .Settings select, select.primary, select {
   background: #000000;
   outline: 1px solid #1e90ff !important;
@@ -35,45 +35,62 @@
   border: 1px solid #1e90ff !important;
   
 }
+* { text-decoration: none !important;}
+
 .Logo svg {
 	fill: dodgerblue !important;
 }
 .credit {
 	display: none !important;
 }
-
+.Overlay svg {
+	display: none;
+}
+.Overlay:hover svg {
+	display: initial !important;
+	color: dodgerblue;
+}
 .Time {
-	color: #ffffff60;
-animation: growIn ease 1s;
+	font-family: Fira Sans !important;
+        weight: 500px !important;
+        color: #ffffff60;
 }
-@keyframes growIn {
-  0% {
-   font-size: 36px;
-  }
-  30% {
-   font-size: 39px;
-  }
-  100% {
-   font-size: 36px;
-  }
-}
-.Time hr, hr {  
+.Time hr {  
 	border-top: 1px solid #ffffff !important;
 }
-
 .Search > input {
 	/*backdrop-filter: blur(8px) !important;*/
 	border-bottom-style: solid;
 	border-bottom-width: 1px;
 }
 .IpInfo{
-        background: transparent !important; 
+         font-family: Fira Sans !important;
+         background: transparent !important;
+         font-weight: bold !important;
+         color: dodgerblue !important;
 }
+.LinkText {
+
+         font-family: Fira Sans !important;
+         color: dodgerblue !important;
+}
+.LinkText:hover {
+         font-family: Fira Sans !important;         
+         text-decoration: none !important;
+         color: #1e90ff80 !important;
+}
+
+i  { 
+        font-family: Fira Sans !important;
+        font-style: normal;
+        font-size: 18px;
+}
+
+
 
 .Suggestions {
 	backdrop-filter: blur(8px) !important;
 }
-
 .search {
 	font-size: 12px;
 	font-family: Fira Sans !important;
@@ -89,21 +106,24 @@ animation: growIn ease 1s;
  padding: 3rem;
 }*/
 
-select {border-color: dodgerblue !important; }
+input {
+	background-color: black;
+}
 
 .Links a {
 	text-decoration: none;
 }
 
-.Links a:hover {
-	color: dodgerblue;
-transform: scale(1.2, 1.2);
-}
 
+/*
 *{
  font-family: Fira Sans ;
 }
-
+*/
+/* 
+ Custom CSS por 448L Para la Extension
+ TabLiss (Firefox - Chromiun)
+*/
 
 h3 {
       font-size: 48px !important;
@@ -119,23 +139,45 @@ h3 {
 .Weather .summary:hover {
 	background: transparent;
 }
+
 .Weather .details {
 	padding: 7px;
 	font-size: 16px;
 }
+
 .Weather .details:hover {
 	background: transparent;
 }
+/*.Weather{
+   -moz-user-select:none;
+   -webkit-user-select:none;
+   user-select:none;
+}*/
 
 .Search>input {
 	font-family: Fira Sans;
 	font-size: 14px;
 }
+
 .Suggestions input {
 	color: inherit;
 	font-size: 14px;
 }
-  
+.Search > input::-moz-selection{
+   background:rgba(30,144,255,20%);
+   color:rgb(10,11,13);
+}
+
+.Search > input::-webkit-selection{
+   background: rgba(30,144,255,20%);
+   color: rgb(10,11,13);
+}
+
+.Search > input::selection{
+   background: rgba(30,144,255,20%);
+   color: rgb(10,11,13)
+}
+
 .Widgets h1,
 .Widgets h2,
 .Widgets h3,
@@ -148,16 +190,8 @@ h3 {
 	font-size: 3em;
 }
 .Overlay svg {
-	display: none;
-}
-.Overlay.topCentre { background: transparent; }
-.Overlay:hover svg {
-	display: initial !important;
-	color: white;
-}
-.Overlay svg {
 	border-radius: 50%;
-	background: #ffffff00;
+	background: #1e1d2d40;
 	padding: 4px;
 	width: 25px;
 	height: 25px;
@@ -173,7 +207,10 @@ h3 {
 	transform: translate(-50%, -50%) scale(1.17, 1.17);
 }
 .Settings .plane {
-	background: #1e1d2d !important;	
+	background: #1e1d2d !important;
+	/* text-shadow:0 0 20px rgba(124, 124, 124, 0.3);
+   box-shadow:0 0 20px rgba(15,15,15,0.7);
+*/
 	transition: all 1s;
 	padding-left: 5px;
 	padding-right: 0px;
@@ -196,13 +233,16 @@ h3 {
 	background: #1e1d2d !important;
 	color: rgb(255, 255, 255);
 }
-
+span, p {
+  color: white !important;
+}
 .Settings h2,
 .Settings h3,
 .Settings h4 {
 	color: rgb(255, 255, 255);
 }
-span,p {
+span,
+p {
 	color: rgb(163, 163, 163);
 }
 .Settings input[type="email"],
@@ -244,9 +284,9 @@ select,
 .primary,
 select.primary {
 	background-color: black;
-	border: 0.5px solid dodgerblue !important;
+	border: transparent !important;
 	color: white;
-        padding-right: 4px !important;
+padding-right: 4px !important;
  
 }
 .Settings input[type="email"].primary,
@@ -263,7 +303,13 @@ select.primary {
 	/*border: 0.25em solid #ecf0f1;*/
        
 }
-
+.Settings textarea, .Settings select,
+select.primary {
+	background: black;
+	border: 0.25em solid #ecf0f1;
+        width: 98%;
+        border-radius: 4px;
+}
 
 .Widgets h3 {
 	font-size: 70px;
@@ -271,11 +317,10 @@ select.primary {
 
 .Settings .plane {
 	background: #1e1d2d !important;
-        transition: all 300ms ease;
 }
 
 .Widgets {
-	font-size: 70px;
+	font-size: 50px !important;
 }
 
 button,
@@ -284,32 +329,16 @@ button,
 	margin-right: 14px !important;
 }
 
-h1 {
-	font-family: Fira Sans !important;
+.Links a {
+direction: rtl;
 }
-h3, dd, dt {
-	font-family: Fira Sans !important;
+.Link-name {margin-right: 10px !important;}
+.Link-name:hover {
+
+	color: #1e90ff !important;
 }
-.Search.style-transparent-rounded > input {
-        text-align: center !important;
-        /*-webkit-backdrop-filter: blur(20px);*/
-        /*backdrop-filter: blur(5px);*/
-        background: none !important;
-        border: 1px solid #1e90ff !important;        
-        border-radius: 1.625rem;
-        height: 1.2rem;
-        padding: 0 3.5rem 0 1.5rem;
-        font-size: 1rem;
-        font-family: Fira Sans;
-        text-align: center !important;
-}
-.Search.style-minimal-outlined > input { 
-        background: none !important;
-        border: 1px solid #1e90ff !important;        
-        border-radius: 1.625rem;
-        height: 1.2rem;
-        padding: 0 3.5rem 0 1.5rem;
-        font-size: 1rem;
-        font-family: Fira Sans;
-        text-align: center !important;
+.Logo svg {
+  width: auto;
+  height: 3em;
+  overflow: visible !important;
 }
